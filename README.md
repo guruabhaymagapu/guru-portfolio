@@ -9,3 +9,4 @@ Certifications: KC7 Security Analyst I, Microsoft Azure Fundamentals AZ-900. AWS
 Portfolio: https://guruabhaymagapu.github.io/guru-portfolio/
 LinkedIn: https://www.linkedin.com/in/guruabhay-magapu/
 ResearchGate: https://www.researchgate.net/profile/Guru-Abhay-Magapu
+YouTube: Ransomware Detection UNT CSCE5550 — https://www.youtube.com/watch?v=K7ninBk4gGQ
