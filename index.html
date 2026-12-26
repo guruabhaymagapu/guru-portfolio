@@ -140,6 +140,28 @@ body {
   background: #06b6d4;
 }
 
+section[id] { scroll-margin-top: 96px; }
+.skill-chip {
+  display: inline-flex; align-items: center;
+  padding: 0.3rem 0.65rem; border-radius: 9999px;
+  background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.25);
+  color: #d1d5db; font-size: 0.78rem; line-height: 1.25;
+}
+.log-line {
+  display: grid; grid-template-columns: auto auto minmax(0,1fr); gap: 0.25rem 0.6rem;
+  align-items: start; overflow-wrap: anywhere; word-break: break-word;
+}
+.log-line .log-meta { grid-column: 1 / -1; color: #9ca3af; overflow-wrap: anywhere; }
+.log-line .log-msg { grid-column: 1 / -1; color: #e5e7eb; overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .log-line { grid-template-columns: auto auto auto minmax(0,1fr); }
+  .log-line .log-meta, .log-line .log-msg { grid-column: auto; }
+}
+a:focus-visible, button:focus-visible { outline: 2px solid #06b6d4; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
 </style>
 </head>
 
@@ -169,15 +191,15 @@ body {
 
     </a>
 
-    <button id="menuBtn" class="md:hidden text-gray-400 hover:text-white">
+    <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden text-gray-400 hover:text-white p-2 -m-2">
 
-      <svg class="w-6 h-6"
+      <svg id="menuIcon" class="w-6 h-6"
            fill="none"
            stroke="currentColor"
            viewBox="0 0 24 24">
 
-        <path stroke-linecap="round"
-              stroke-linejoin="round"
+        <path id="menuIconPath" stroke-linecap="round"
+              stroke-linejoin="round" stroke-width="2"
               d="M4 6h16M4 12h16m-7 6h7">
         </path>
 
@@ -212,6 +234,14 @@ body {
         SIEM Engine
       </a>
 
+      <a href="https://www.linkedin.com/in/guruabhay-magapu/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">
+        LinkedIn
+      </a>
+
+      <a href="mailto:guruabhaymagapu@gmail.com" class="hover:text-cyan-400 transition">
+        Contact
+      </a>
+
       <a href="GURU_ABHAY_MAGAPU_RESUME.pdf"
          download
          target="_blank"
@@ -230,34 +260,42 @@ body {
   <div id="mobileMenu"
        class="hidden md:hidden px-6 py-4 border-t border-gray-800 flex flex-col gap-4 text-sm text-gray-400 bg-gray-950">
 
-    <a href="#about" class="hover:text-cyan-400">
+    <a href="#about" class="hover:text-cyan-400 py-2">
       About
     </a>
 
-    <a href="#competencies" class="hover:text-cyan-400">
+    <a href="#competencies" class="hover:text-cyan-400 py-2">
       Competencies
     </a>
 
-    <a href="#certifications" class="hover:text-cyan-400">
+    <a href="#certifications" class="hover:text-cyan-400 py-2">
       Certifications
     </a>
 
-    <a href="#investigations" class="hover:text-cyan-400">
+    <a href="#investigations" class="hover:text-cyan-400 py-2">
       Investigations
     </a>
 
-    <a href="#publications" class="hover:text-cyan-400">
+    <a href="#publications" class="hover:text-cyan-400 py-2">
       Publications
     </a>
 
-    <a href="#dashboard" class="hover:text-cyan-400">
+    <a href="#dashboard" class="hover:text-cyan-400 py-2">
       SIEM Engine
+    </a>
+
+    <a href="https://www.linkedin.com/in/guruabhay-magapu/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 py-2">
+      LinkedIn
+    </a>
+
+    <a href="mailto:guruabhaymagapu@gmail.com" class="hover:text-cyan-400 py-2">
+      Contact
     </a>
 
     <a href="GURU_ABHAY_MAGAPU_RESUME.pdf"
        download
        target="_blank"
-       class="text-cyan-400 font-mono text-xs">
+       class="text-cyan-400 font-mono text-xs py-2">
 
       Download Resume (PDF)
 
@@ -283,11 +321,11 @@ body {
 
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
 
-        Available for SOC L1 & Security Operations Roles · Vijayawada, India · Immediate Joiner
+        Available for SOC L1 roles · Immediate joiner
 
       </div>
 
-      <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-none">
+      <h1 class="text-3xl sm:text-6xl font-extrabold text-white tracking-tight leading-none">
         Guru Abhay Magapu
       </h1>
 
@@ -360,6 +398,17 @@ body {
 
         </a>
 
+        <a href="https://www.linkedin.com/in/guruabhay-magapu/"
+           target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3.5 rounded-xl soc-card text-gray-200 font-semibold text-sm hover:text-white transition">
+          LinkedIn
+        </a>
+
+        <a href="mailto:guruabhaymagapu@gmail.com"
+           class="px-6 py-3.5 rounded-xl soc-card text-gray-200 font-semibold text-sm hover:text-white transition">
+          Contact by Email
+        </a>
+
       </div>
 
     </div>
@@ -382,73 +431,73 @@ body {
 
           <div class="mt-4 p-3 rounded-lg bg-gray-950 font-mono text-xs text-gray-400 space-y-1">
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Entity:
               </span>
 
-              <span class="text-cyan-400">
+              <span class="text-cyan-400 text-right break-words">
                 Guru Abhay Magapu
               </span>
 
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Role:
               </span>
 
-              <span class="text-emerald-400">
+              <span class="text-emerald-400 text-right break-words">
                 Cybersecurity Analyst
               </span>
 
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Focus:
               </span>
 
-              <span class="text-gray-300">
+              <span class="text-gray-300 text-right break-words">
                 SOC Operations
               </span>
 
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Location:
               </span>
 
-              <span class="text-gray-300">
+              <span class="text-gray-300 text-right break-words">
                 Vijayawada, Andhra Pradesh, India
               </span>
 
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Education:
               </span>
 
-              <span class="text-gray-300">
+              <span class="text-gray-300 text-right break-words">
                 M.S. Computer Science, University of North Texas (2024–2025)
               </span>
 
             </div>
 
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-4">
 
               <span class="text-gray-500">
                 Availability:
               </span>
 
-              <span class="text-emerald-400">
+              <span class="text-emerald-400 text-right break-words">
                 Immediate Joiner
               </span>
 
@@ -481,7 +530,7 @@ body {
     </h2>
 
     <h3 class="text-3xl font-bold text-white">
-      🛡️ Core Technical Competencies
+      Core Technical Competencies
     </h3>
 
   </div>
@@ -496,11 +545,7 @@ body {
         SIEM & Operations
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        Microsoft Sentinel | Splunk | Security Monitoring | Alert Triage | Incident Detection & Investigation | Event Correlation
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">Microsoft Sentinel</span><span class="skill-chip">Splunk</span><span class="skill-chip">Security Monitoring</span><span class="skill-chip">Alert Triage</span><span class="skill-chip">Incident Detection &amp; Investigation</span><span class="skill-chip">Event Correlation</span></div>
 
     </div>
 
@@ -513,11 +558,7 @@ body {
         Query & Log Analysis
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        KQL (Kusto Query Language) | SPL | Windows Event Logs | Sysmon | Event ID Analysis | Log Analysis | Security Telemetry
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">KQL (Kusto Query Language)</span><span class="skill-chip">SPL</span><span class="skill-chip">Windows Event Logs</span><span class="skill-chip">Sysmon</span><span class="skill-chip">Event ID Analysis</span><span class="skill-chip">Log Analysis</span><span class="skill-chip">Security Telemetry</span></div>
 
     </div>
 
@@ -530,11 +571,7 @@ body {
         Endpoint & Triage
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        PowerShell Investigation | Process Trees | Parent/Child Analysis | File & Registry Activity | Persistence Analysis | IOC Analysis | True Positive (TP) vs. False Positive (FP) Determination
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">PowerShell Investigation</span><span class="skill-chip">Process Trees</span><span class="skill-chip">Parent/Child Analysis</span><span class="skill-chip">File &amp; Registry Activity</span><span class="skill-chip">Persistence Analysis</span><span class="skill-chip">IOC Analysis</span><span class="skill-chip">True Positive (TP) vs. False Positive (FP) Determination</span></div>
 
     </div>
 
@@ -547,11 +584,7 @@ body {
         Threat Intel & Frameworks
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        MITRE ATT&CK | Cyber Kill Chain | VirusTotal Artifact Enrichment | CyberChef Payload Deobfuscation
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">MITRE ATT&amp;CK</span><span class="skill-chip">Cyber Kill Chain</span><span class="skill-chip">VirusTotal Artifact Enrichment</span><span class="skill-chip">CyberChef Payload Deobfuscation</span></div>
 
     </div>
 
@@ -564,11 +597,7 @@ body {
         Networking & Linux
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        TCP/IP | OSI | Subnetting | DNS | DHCP | RDP Analysis | Wireshark | Cisco Packet Tracer | Linux CLI | SSH | File Permissions | OverTheWire Bandit
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">TCP/IP</span><span class="skill-chip">OSI</span><span class="skill-chip">Subnetting</span><span class="skill-chip">DNS</span><span class="skill-chip">DHCP</span><span class="skill-chip">RDP Analysis</span><span class="skill-chip">Wireshark</span><span class="skill-chip">Cisco Packet Tracer</span><span class="skill-chip">Linux CLI</span><span class="skill-chip">SSH</span><span class="skill-chip">File Permissions</span><span class="skill-chip">OverTheWire Bandit</span></div>
 
     </div>
 
@@ -581,11 +610,7 @@ body {
         Cloud Security
       </h4>
 
-      <p class="text-sm text-gray-400 leading-relaxed">
-
-        AWS | Microsoft Azure | IAM | EC2 | VPC | S3 | Cloud Security Fundamentals
-
-      </p>
+      <div class="flex flex-wrap gap-2"><span class="skill-chip">AWS</span><span class="skill-chip">Microsoft Azure</span><span class="skill-chip">IAM</span><span class="skill-chip">EC2</span><span class="skill-chip">VPC</span><span class="skill-chip">S3</span><span class="skill-chip">Cloud Security Fundamentals</span></div>
 
     </div>
 
@@ -608,7 +633,7 @@ body {
     </h2>
 
     <h3 class="text-3xl font-bold text-white">
-      📚 Certifications & Technical Training
+      Certifications & Technical Training
     </h3>
 
   </div>
@@ -692,8 +717,8 @@ body {
 
 
     <a href="https://www.credly.com/badges/227b6ebd-402a-46b4-adb5-5384d9dfb611/linked_in?t=rdz7m2"
-       target="_blank"
-       class="soc-card p-4 rounded-xl">
+       target="_blank" rel="noopener noreferrer"
+       class="soc-card p-4 rounded-xl opacity-70">
 
       <div class="text-cyan-400 font-bold">
         05
@@ -701,10 +726,11 @@ body {
 
       <div class="text-white font-bold">
         AWS Certified
+        <span class="ml-2 px-2 py-0.5 rounded bg-yellow-950 text-yellow-400 border border-yellow-800/60">Expired Jun 2025</span>
       </div>
 
       <div class="text-gray-400">
-        Solutions Architect – Associate (Expired Jun 2025)
+        Previous certification · Solutions Architect – Associate
       </div>
 
     </a>
@@ -766,7 +792,7 @@ body {
     </h2>
 
     <h3 class="text-3xl font-bold text-white">
-      🔎 Practical SOC Investigation Workflows & Labs
+      Practical SOC Investigation Workflows & Labs
     </h3>
 
     <p class="text-gray-400 text-sm mt-2 max-w-3xl">
@@ -1172,6 +1198,10 @@ body {
 
       </span>
 
+      <button id="pauseStream" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-gray-200 hover:text-cyan-400 transition">
+        Pause
+      </button>
+
       <span id="epsDisplay"
             class="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-cyan-400">
 
@@ -1186,7 +1216,7 @@ body {
 
   <div class="soc-card rounded-2xl p-4 overflow-hidden border border-gray-800">
 
-    <div id="siemConsole"
+    <div id="siemConsole" aria-label="Simulated telemetry log"
          class="bg-gray-950 p-4 rounded-xl font-mono text-xs h-72 overflow-y-auto space-y-2 border border-gray-900">
 
     </div>
@@ -1205,12 +1235,12 @@ body {
   <div class="max-w-xl mx-auto space-y-4">
 
     <h3 class="text-2xl font-bold text-white">
-      💻 Explore My Work
+      Explore My Work
     </h3>
 
     <p class="text-gray-400 text-sm">
 
-      📫 Open to entry-level SOC Analyst (L1) and Security Operations roles.
+      Open to entry-level SOC Analyst (L1) and Security Operations roles.
 
     </p>
 
@@ -1221,7 +1251,7 @@ body {
          target="_blank"
          class="px-6 py-3 rounded-xl bg-cyan-500 text-black font-bold text-xs hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
 
-        📄 Download Resume (PDF)
+        Download Resume (PDF)
 
       </a>
 
@@ -1236,7 +1266,7 @@ body {
 
     <a href="https://github.com/guruabhaymagapu/cybersecurity"
        target="_blank"
-       class="hover:text-cyan-400 transition">
+       class="hover:text-cyan-400 transition px-3 py-2 rounded-lg border border-gray-800">
 
       GitHub
 
@@ -1244,7 +1274,7 @@ body {
 
     <a href="https://www.researchgate.net/profile/Guru-Abhay-Magapu"
        target="_blank"
-       class="hover:text-cyan-400 transition">
+       class="hover:text-cyan-400 transition px-3 py-2 rounded-lg border border-gray-800">
 
       ResearchGate
 
@@ -1252,7 +1282,7 @@ body {
 
     <a href="https://www.youtube.com/@GuruAbhayMagapu"
        target="_blank"
-       class="hover:text-cyan-400 transition">
+       class="hover:text-cyan-400 transition px-3 py-2 rounded-lg border border-gray-800">
 
       YouTube
 
@@ -1260,7 +1290,7 @@ body {
 
     <a href="https://www.linkedin.com/in/guruabhay-magapu/"
        target="_blank"
-       class="hover:text-cyan-400 transition">
+       class="hover:text-cyan-400 transition px-3 py-2 rounded-lg border border-gray-800">
 
       LinkedIn
 
@@ -1269,7 +1299,7 @@ body {
   </div>
 
 
-  <p class="text-xs text-gray-600 font-mono">
+  <p class="text-xs text-gray-400 font-mono leading-relaxed">
 
     &copy; 2026 Guru Abhay Magapu · Vijayawada, Andhra Pradesh, India · <a href="mailto:guruabhaymagapu@gmail.com" class="hover:text-cyan-400 transition">guruabhaymagapu@gmail.com</a> · Portfolio indexed under #GuruAbhayMagapu.
 
@@ -1295,13 +1325,15 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("mobileMenu");
 
   if(menuBtn && mobileMenu) {
-
-    menuBtn.onclick = () => {
-
-      mobileMenu.classList.toggle("hidden");
-
+    const menuIconPath = document.getElementById("menuIconPath");
+    const setMenu = (open) => {
+      mobileMenu.classList.toggle("hidden", !open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if(menuIconPath) menuIconPath.setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16m-7 6h7");
     };
-
+    menuBtn.onclick = () => setMenu(mobileMenu.classList.contains("hidden"));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   }
 
 
@@ -1408,8 +1440,7 @@ document.addEventListener("DOMContentLoaded", function() {
       document.createElement("div");
 
 
-    line.className =
-      "flex gap-2 items-start transition-all duration-300";
+    line.className = "log-line";
 
 
     line.innerHTML = `
@@ -1422,11 +1453,11 @@ document.addEventListener("DOMContentLoaded", function() {
         [${ev.type}]
       </span>
 
-      <span class="text-gray-400">
+      <span class="log-meta">
         src=${src} dst=${dst}
       </span>
 
-      <span class="text-gray-200">
+      <span class="log-msg">
         msg="${ev.msg}"
       </span>
 
@@ -1461,7 +1492,20 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
 
-  setInterval(pushLog, 900);
+  const pauseBtn = document.getElementById("pauseStream");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let streamTimer = null;
+  const setStream = (running) => {
+    if(running && !streamTimer) streamTimer = setInterval(pushLog, 900);
+    if(!running && streamTimer) { clearInterval(streamTimer); streamTimer = null; }
+    if(pauseBtn) {
+      pauseBtn.textContent = running ? "Pause" : "Resume";
+      pauseBtn.setAttribute("aria-pressed", String(!running));
+    }
+  };
+  pushLog();
+  setStream(!reduceMotion);
+  if(pauseBtn) pauseBtn.onclick = () => setStream(!streamTimer);
 
 });
 
